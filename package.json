@@ -1,0 +1,20 @@
+{
+  "name": "assignment-bank",
+  "version": "1.0.0",
+  "description": "This is the package json created by Jairo Calderon for web322 assigment Bank Account",
+  "main": "serverapp.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Jairo Calderon",
+  "license": "ISC",
+  "dependencies": {
+    "client-sessions": "^0.8.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.3",
+    "mongodb": "^7.0.0",
+    "path": "^0.12.7",
+    "randomstring": "^1.3.1"
+  }
+}

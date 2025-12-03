@@ -1,0 +1,43 @@
+<html lang="en">
+  <head>
+    <!-- A PROJECT CREATED BY JAIRO CALDERON -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/account.css" />
+    <title>The Imperfect Bank - Account</title>
+  </head>
+  <body>
+    {{>header}}
+    <main>
+      <div class="logo-placeholder">
+        <img src="/bank.png" alt="Bank Logo" />
+      </div>
+      <div class="account-box">
+        <h3>Select the type of account:</h3>
+        <form id="transactionForm" method="post" action="/newAccount">
+          <div class="radio-group">
+            {{#unless data.hasChequing}}
+              <label><input
+                type="radio"
+                name="action"
+                value="Chequing"
+                required
+              />Chequing</label>
+            {{/unless}}
+            {{#unless data.hasSavings}}
+              <label><input
+                type="radio"
+                name="action"
+                value="Savings"
+                required
+              />Savings</label>
+            {{/unless}}
+          </div>
+          <button type="submit">Submit</button>
+          <button type="cancel" formaction="/backToAccount">Cancel</button>
+        </form>
+        <p id="error-message" class="error-message">{{data.msg}}</p>
+      </div>
+    </main>
+  </body>
+</html>

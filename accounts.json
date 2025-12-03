@@ -1,0 +1,23 @@
+{
+  "lastID": "1000016",
+  "1000001": {
+    "accountType": "Savings",
+    "accountBalance": 1194.33
+  },
+  "1000008": {
+    "accountType": "Chequing",
+    "accountBalance": 690.5
+  },
+  "1000010": {
+    "accountType": "Savings",
+    "accountBalance": 5050.5
+  },
+  "1000015": {
+    "accountType": "Chequing",
+    "accountBalance": 0
+  },
+  "1000016": {
+    "accountType": "Saving",
+    "accountBalance": 250
+  }
+}

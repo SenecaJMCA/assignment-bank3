@@ -1,0 +1,82 @@
+<html lang="en">
+  <head>
+    <!-- A PROJECT CREATED BY JAIRO CALDERON -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/account.css" />
+    <title>The Imperfect Bank - Account</title>
+    <script>
+      // Enable/disable the account dropdown when "Open new account" is selected
+      //using the onload function to load the functionality as soon opens the page
+      window.onload = function () {
+        const accountSelect = document.getElementById('account');
+        const radioInputs = document.querySelectorAll('input[name="action"]');
+
+        radioInputs.forEach((radioInput) => {
+          radioInput.addEventListener("change", () => {
+            if (radioInput.value === "newAccount" && radioInput.checked) {
+              accountSelect.removeAttribute("required");
+              accountSelect.disabled = true;
+            } else {
+              accountSelect.required = true;
+              accountSelect.disabled = false;
+            }
+          });
+        });
+      };
+
+
+    </script>
+  </head>
+  <body>
+    {{>header}}
+    <main>
+      <div class="logo-placeholder">
+        <img src="/bank.png" alt="Bank Logo" />
+      </div>
+      <div class="account-box">
+        <h3>Menu</h3>
+
+        <form id="transactionForm" method="post" action="/transaction">
+        <select name="account" id="account" reuired>
+          {{#if data.accounts}}
+            {{#each data.accounts}}
+              <option value="{{id}}"> {{type}} - {{id}}</option>
+            {{/each}}
+          {{else}}
+            <option disabled>No accounts available</option>
+          {{/if}}
+        </select>
+        
+          <div class="radio-group">
+            <label><input
+                type="radio"
+                name="action"
+                value="balance"
+                required
+              />Balance</label>
+            <label><input
+                type="radio"
+                name="action"
+                value="deposit"
+                required
+              />Deposit</label>
+            <label><input
+                type="radio"
+                name="action"
+                value="withdraw"
+                required
+              />Withdraw</label>
+            <label><input
+                type="radio"
+                name="action"
+                value="newAccount"
+              />Open a new account</label>
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+        <p id="error-message" class="error-message">{{data.msg}}</p>
+      </div>
+    </main>
+  </body>
+</html>

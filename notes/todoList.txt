@@ -1,0 +1,7 @@
+To do List:
+
+ - Create a balance page, Withdraw page, Deposit page and Open account page
+    - Need to add the logic for deposit and withdrae transaction
+    - Still need to cread the new open account page and the logic behid of it
+    
+
